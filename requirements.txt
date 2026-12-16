@@ -1,0 +1,2 @@
+# Core demo is stdlib-only. Optional, only for mirroring spans into Sentry:
+# sentry-sdk>=2.0
