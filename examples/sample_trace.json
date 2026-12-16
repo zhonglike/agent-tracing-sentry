@@ -1,0 +1,218 @@
+{
+  "trace_id": "574d635d34ad46dca67930dff4f78740",
+  "trace_name": "multi-agent-budget-plan",
+  "sentry_mirrored": false,
+  "root": {
+    "name": "run_pipeline",
+    "op": "agent.run",
+    "span_id": "6f1edcaf3702c965",
+    "parent_id": null,
+    "start_ms": 0.092,
+    "duration_ms": 3384.13,
+    "status": "ok",
+    "error": null,
+    "attributes": {
+      "task": "Plan a 200-hour GPU rental budget"
+    },
+    "children": [
+      {
+        "name": "planner",
+        "op": "agent.step",
+        "span_id": "a82f411b4378ad28",
+        "parent_id": "6f1edcaf3702c965",
+        "start_ms": 0.136,
+        "duration_ms": 1079.087,
+        "status": "ok",
+        "error": null,
+        "attributes": {
+          "agent.name": "planner"
+        },
+        "children": [
+          {
+            "name": "planner chat",
+            "op": "gen_ai.chat",
+            "span_id": "a86cc992e1ef4fb5",
+            "parent_id": "a82f411b4378ad28",
+            "start_ms": 0.223,
+            "duration_ms": 1079.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "planner",
+              "gen_ai.system": "mock",
+              "gen_ai.request.model": "mock-large",
+              "gen_ai.usage.input_tokens": 605,
+              "gen_ai.usage.output_tokens": 83,
+              "cost_usd": 0.00306,
+              "simulated_latency_ms": 1079.0,
+              "prompt_preview": "Plan a 200-hour GPU rental budget"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "researcher",
+        "op": "agent.step",
+        "span_id": "363f79bb10a1c3d5",
+        "parent_id": "6f1edcaf3702c965",
+        "start_ms": 1079.223,
+        "duration_ms": 363.0,
+        "status": "ok",
+        "error": null,
+        "attributes": {
+          "agent.name": "researcher"
+        },
+        "children": [
+          {
+            "name": "researcher tool:price_lookup",
+            "op": "gen_ai.tool",
+            "span_id": "e00a505ded4e18a3",
+            "parent_id": "363f79bb10a1c3d5",
+            "start_ms": 1079.223,
+            "duration_ms": 90.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "researcher",
+              "gen_ai.tool.name": "price_lookup",
+              "tool.args": "{\"gpu\": \"A100-80GB\"}",
+              "simulated_latency_ms": 90.0
+            },
+            "children": []
+          },
+          {
+            "name": "researcher chat",
+            "op": "gen_ai.chat",
+            "span_id": "3aedcb98822b7b4a",
+            "parent_id": "363f79bb10a1c3d5",
+            "start_ms": 1169.223,
+            "duration_ms": 273.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "researcher",
+              "gen_ai.system": "mock",
+              "gen_ai.request.model": "mock-small",
+              "gen_ai.usage.input_tokens": 594,
+              "gen_ai.usage.output_tokens": 207,
+              "cost_usd": 0.000607,
+              "simulated_latency_ms": 273.0,
+              "prompt_preview": "Plan a 200-hour GPU rental budget\nPlan: 1) gather prices 2) compute options 3) r"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "coder",
+        "op": "agent.step",
+        "span_id": "2ddb39e0a7c0cee2",
+        "parent_id": "6f1edcaf3702c965",
+        "start_ms": 1442.223,
+        "duration_ms": 1131.0,
+        "status": "ok",
+        "error": null,
+        "attributes": {
+          "agent.name": "coder"
+        },
+        "children": [
+          {
+            "name": "coder tool:calculator",
+            "op": "gen_ai.tool",
+            "span_id": "2b6ae0f62f060f9e",
+            "parent_id": "2ddb39e0a7c0cee2",
+            "start_ms": 1442.223,
+            "duration_ms": 90.0,
+            "status": "error",
+            "error": {
+              "type": "TimeoutError",
+              "message": "tool calculator timed out after 90ms (injected)"
+            },
+            "attributes": {
+              "agent.name": "coder",
+              "gen_ai.tool.name": "calculator",
+              "tool.args": "{\"hours\": 200, \"rate\": 2.5}",
+              "simulated_latency_ms": 90.0
+            },
+            "children": []
+          },
+          {
+            "name": "coder tool:calculator",
+            "op": "gen_ai.tool",
+            "span_id": "ce4c708ef986b981",
+            "parent_id": "2ddb39e0a7c0cee2",
+            "start_ms": 1532.223,
+            "duration_ms": 90.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "coder",
+              "gen_ai.tool.name": "calculator",
+              "tool.args": "{\"hours\": 200, \"rate\": 2.5}",
+              "simulated_latency_ms": 90.0
+            },
+            "children": []
+          },
+          {
+            "name": "coder chat",
+            "op": "gen_ai.chat",
+            "span_id": "67b85d97a5c9b959",
+            "parent_id": "2ddb39e0a7c0cee2",
+            "start_ms": 1622.223,
+            "duration_ms": 951.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "coder",
+              "gen_ai.system": "mock",
+              "gen_ai.request.model": "mock-small",
+              "gen_ai.usage.input_tokens": 307,
+              "gen_ai.usage.output_tokens": 222,
+              "cost_usd": 0.000487,
+              "simulated_latency_ms": 951.0,
+              "prompt_preview": "A100 is the value pick; H100 only for deadline pressure.\nMath: 200h * $2.50 = $5"
+            },
+            "children": []
+          }
+        ]
+      },
+      {
+        "name": "reviewer",
+        "op": "agent.step",
+        "span_id": "1c713e4df63ac2b1",
+        "parent_id": "6f1edcaf3702c965",
+        "start_ms": 2573.223,
+        "duration_ms": 811.0,
+        "status": "ok",
+        "error": null,
+        "attributes": {
+          "agent.name": "reviewer"
+        },
+        "children": [
+          {
+            "name": "reviewer chat",
+            "op": "gen_ai.chat",
+            "span_id": "65f5f533a55621f6",
+            "parent_id": "1c713e4df63ac2b1",
+            "start_ms": 2573.223,
+            "duration_ms": 811.0,
+            "status": "ok",
+            "error": null,
+            "attributes": {
+              "agent.name": "reviewer",
+              "gen_ai.system": "mock",
+              "gen_ai.request.model": "mock-large",
+              "gen_ai.usage.input_tokens": 340,
+              "gen_ai.usage.output_tokens": 232,
+              "cost_usd": 0.0045,
+              "simulated_latency_ms": 811.0,
+              "prompt_preview": "Budget: $500 for 200 A100 hours, checkpoint every 2h."
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+}
