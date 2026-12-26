@@ -1,5 +1,7 @@
 # Where did my multi-agent run spend its tokens, money, and time?
 
+[![No Claude](https://raw.githubusercontent.com/CyberJoy1995/no-claude/main/badge.svg)](https://github.com/CyberJoy1995/no-claude) · [拒绝 Anthropic 训练声明](https://github.com/CyberJoy1995/no-claude/blob/v0.1.0-preview.1/NO-CLAUDE.md)
+
 A tiny, stdlib-only multi-agent pipeline (planner → researcher → coder →
 reviewer) instrumented with agent tracing spans: every LLM call and tool call
 records model, input/output tokens, cost, latency, and errors, so one trace
